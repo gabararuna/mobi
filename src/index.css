@@ -83,10 +83,15 @@ p {
 }
 
 .hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image:
-    linear-gradient(to right, rgb(var(--c-ov) / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--c-ov) / 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgb(var(--c-ov) / 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--c-ov) / 0.028) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 46%, black 0%, transparent 76%);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 46%, black 0%, transparent 76%);
 }
 
 /* Clean dual-theme inputs & range sliders */

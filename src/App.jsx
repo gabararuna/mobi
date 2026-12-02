@@ -92,6 +92,20 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </main>
+
+      <footer className="border-t border-fg/10 py-5 px-4 sm:px-6 bg-canvas">
+        <div className="max-w-[1120px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-fg-3">
+          <span>Mobi · Por Numera</span>
+          <a
+            href="https://gruponumera.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[11px] text-fg-3 hover:text-fg transition-colors duration-200 ease-numera"
+          >
+            gruponumera.com
+          </a>
+        </div>
+      </footer>
     </div>
   )
 }
