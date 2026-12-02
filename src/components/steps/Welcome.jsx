@@ -13,9 +13,9 @@ export default function Welcome({ onStart }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: NUMERA_EASE }}
-          className="w-16 h-16 rounded-card glass-2 inline-flex items-center justify-center text-fg mb-7"
+          className="mb-6 flex justify-center"
         >
-          <NumeraMark size={36} animated interactive />
+          <NumeraMark size={52} animated interactive className="text-fg" />
         </motion.div>
 
         <motion.p
