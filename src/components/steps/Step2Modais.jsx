@@ -1,209 +1,223 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, Bus, Car, Bike, Plus, X, Zap } from 'lucide-react';
-import FipeSearch from '../FipeSearch';
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowRight, ArrowLeft, Bus, Car, Bike, Plus, X, Zap } from 'lucide-react'
+import { NUMERA_EASE } from '../../constants/motion'
+import FipeSearch from '../FipeSearch'
 
 // Referências: São Luís - MA
 const FIXED_MODAIS = [
   {
-    id:        'onibus',
-    tipo:      'onibus',
-    nome:      'Ônibus',
+    id: 'onibus',
+    tipo: 'onibus',
+    nome: 'Ônibus',
     descricao: 'Transporte Público',
-    Icon:      Bus,
-    defaults:  { tarifa: 4.0, tripsPorMes: 44 },
+    Icon: Bus,
+    defaults: { tarifa: 4.0, tripsPorMes: 44 },
   },
   {
-    id:        'uberCarro',
-    tipo:      'uberCarro',
-    nome:      'Aplicativo Carro',
-    descricao: 'Corridas Privadas de Carro',
-    Icon:      Zap,
-    defaults:  { custoPorKm: 2.20 },
+    id: 'uberCarro',
+    tipo: 'uberCarro',
+    nome: 'Aplicativo Carro',
+    descricao: 'Corridas Privadas',
+    Icon: Zap,
+    defaults: { custoPorKm: 2.2 },
   },
   {
-    id:        'uberMoto',
-    tipo:      'uberMoto',
-    nome:      'Aplicativo Moto',
-    descricao: 'Corridas Privadas de Moto',
-    Icon:      Zap,
-    defaults:  { custoPorKm: 1.30 },
+    id: 'uberMoto',
+    tipo: 'uberMoto',
+    nome: 'Aplicativo Moto',
+    descricao: 'Corridas em Duas Rodas',
+    Icon: Zap,
+    defaults: { custoPorKm: 1.3 },
   },
-];
+]
 
-let _uid = 1;
-function uid() { return `v_${_uid++}_${Date.now()}`; }
+let _uid = 1
+function uid() {
+  return `v_${_uid++}_${Date.now()}`
+}
 
 // Defaults manuais para São Luís - MA (sem busca FIPE)
 function veiculoDefault(subtipo) {
-  const isCarro = subtipo === 'carro';
+  const isCarro = subtipo === 'carro'
   return {
-    id:              uid(),
-    tipo:            'veiculo',
+    id: uid(),
+    tipo: 'veiculo',
     subtipo,
-    nome:            isCarro ? 'Meu Carro' : 'Minha Moto',
-    valor:           isCarro ? 75_000 : 14_000,
-    consumo:         isCarro ? 12     : 35,
-    combustivel:     5.89,
-    ipvaRate:        isCarro ? 0.025  : 0.01,
-    licenciamento:   isCarro ? 120    : 80,
-    manutencao:      isCarro ? 300    : 120,
-    seguro:          isCarro ? 2_200  : 700,
-    depreciacaoRate: isCarro ? 0.12   : 0.10,
-    financiar:       false,
-    entrada:         0,
-    prazo:           60,
-    jurosMensal:     1.99,
-  };
+    nome: isCarro ? 'Meu Carro' : 'Minha Moto',
+    valor: isCarro ? 75_000 : 14_000,
+    consumo: isCarro ? 12 : 35,
+    combustivel: 5.89,
+    ipvaRate: isCarro ? 0.025 : 0.01,
+    licenciamento: isCarro ? 120 : 80,
+    manutencao: isCarro ? 300 : 120,
+    seguro: isCarro ? 2_200 : 700,
+    depreciacaoRate: isCarro ? 0.12 : 0.1,
+    financiar: false,
+    entrada: 0,
+    prazo: 60,
+    jurosMensal: 1.99,
+  }
 }
 
 export default function Step2Modais({ data, onNext, onBack }) {
-  const [cenarios, setCenarios] = useState(() => data.cenarios ?? []);
+  const [cenarios, setCenarios] = useState(() => data.cenarios ?? [])
 
   // null = fechado; 'carro' | 'moto' = buscando FIPE para esse subtipo
-  const [fipeOpen, setFipeOpen] = useState(null);
+  const [fipeOpen, setFipeOpen] = useState(null)
 
   // ── Modais fixos (toggle) ──────────────────────────────────────────────────
-  const isSelected = (id) => cenarios.some(c => c.id === id);
+  const isSelected = (id) => cenarios.some((c) => c.id === id)
 
   const toggleFixed = (modal) => {
     if (isSelected(modal.id)) {
-      setCenarios(prev => prev.filter(c => c.id !== modal.id));
+      setCenarios((prev) => prev.filter((c) => c.id !== modal.id))
     } else {
-      setCenarios(prev => [...prev, { id: modal.id, tipo: modal.tipo, nome: modal.nome, ...modal.defaults }]);
+      setCenarios((prev) => [
+        ...prev,
+        { id: modal.id, tipo: modal.tipo, nome: modal.nome, ...modal.defaults },
+      ])
     }
-  };
+  }
 
   // ── Veículos próprios (FIPE) ───────────────────────────────────────────────
   const handleFipeConfirm = (vehicleData) => {
-    setCenarios(prev => [
+    setCenarios((prev) => [
       ...prev,
       { id: uid(), tipo: 'veiculo', subtipo: fipeOpen, ...vehicleData },
-    ]);
-    setFipeOpen(null);
-  };
+    ])
+    setFipeOpen(null)
+  }
 
   const handleFipeManual = () => {
-    setCenarios(prev => [...prev, veiculoDefault(fipeOpen)]);
-    setFipeOpen(null);
-  };
+    setCenarios((prev) => [...prev, veiculoDefault(fipeOpen)])
+    setFipeOpen(null)
+  }
 
-  const removeVeiculo = (id) => setCenarios(prev => prev.filter(c => c.id !== id));
+  const removeVeiculo = (id) => setCenarios((prev) => prev.filter((c) => c.id !== id))
 
   const renameVeiculo = (id, nome) =>
-    setCenarios(prev => prev.map(c => c.id === id ? { ...c, nome } : c));
+    setCenarios((prev) => prev.map((c) => (c.id === id ? { ...c, nome } : c)))
 
-  const veiculos = cenarios.filter(c => c.tipo === 'veiculo');
-  const isValid  = cenarios.length >= 2;
+  const veiculos = cenarios.filter((c) => c.tipo === 'veiculo')
+  const isValid = cenarios.length >= 2
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-start md:justify-center px-5 md:px-6 pt-20 md:pt-24 pb-8 md:pb-12">
+    <div className="flex-1 flex flex-col items-center justify-start md:justify-center px-5 md:px-6 py-8 md:py-12">
       <div className="w-full max-w-lg mx-auto">
-
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45, ease: NUMERA_EASE }}
           className="mb-8"
         >
-          <p className="text-xs font-medium tracking-widest uppercase text-white/25 mb-2">
-            Passo 2 de 4
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-light text-white mb-2 leading-tight">
-            Selecione os <span className="shimmer-teal font-semibold">cenários</span>
+          <p className="label-ui text-fg-3 mb-2">Passo 2 de 4</p>
+          <h2 className="text-2xl sm:text-3xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em]">
+            Selecione os <span className="font-semibold">cenários</span>
           </h2>
-          <p className="text-sm font-light text-white/35">
-            Escolha pelo menos 2 opções. Veículos próprios são buscados na tabela FIPE para
-            valores, IPVA e depreciação precisos.
+          <p className="text-sm font-light text-fg-2 leading-relaxed">
+            Escolha pelo menos 2 opções. Veículos próprios são buscados na tabela FIPE para valores,
+            IPVA e depreciação precisos.
           </p>
         </motion.div>
 
         {/* Modais fixos */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: NUMERA_EASE }}
           className="mb-6"
         >
-          <p className="text-xs text-white/25 font-medium tracking-wide uppercase mb-3">
-            Transporte Público & Apps
-          </p>
-          <div className="grid grid-cols-3 gap-2">
+          <p className="label-ui text-fg-3 mb-3">Transporte Público &amp; Apps</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {FIXED_MODAIS.map(({ id, nome, descricao, Icon, ...rest }) => {
-              const selected = isSelected(id);
+              const selected = isSelected(id)
               return (
                 <button
                   key={id}
+                  type="button"
                   onClick={() => toggleFixed({ id, nome, descricao, Icon, ...rest })}
-                  className="p-3.5 rounded-2xl text-left transition-all duration-300 flex flex-col gap-2.5"
-                  style={{
-                    background: selected ? 'rgba(0,191,165,0.1)'  : 'rgba(255,255,255,0.03)',
-                    border:     `1px solid ${selected ? 'rgba(0,191,165,0.35)' : 'rgba(255,255,255,0.08)'}`,
-                    boxShadow:  selected ? '0 4px 20px rgba(0,191,165,0.12)' : 'none',
-                  }}
+                  aria-pressed={selected}
+                  className={`p-3.5 rounded-card text-left flex sm:flex-col items-center sm:items-stretch gap-3 sm:gap-2.5 cursor-pointer transition-[background-color,border-color,transform] duration-200 ease-numera active:scale-[0.98] ${
+                    selected
+                      ? 'glass-2 border-fg/35'
+                      : 'glass-1 hover:bg-raised border-fg/10'
+                  }`}
                 >
-                  <div
-                    className="w-8 h-8 rounded-xl flex items-center justify-center"
-                    style={{ background: selected ? 'rgba(0,191,165,0.2)' : 'rgba(255,255,255,0.06)' }}
-                  >
-                    <Icon size={15} style={{ color: selected ? '#00BFA5' : 'rgba(255,255,255,0.4)' }} />
+                  <div className="flex items-center justify-between">
+                    <div
+                      className={`w-9 h-9 rounded-icon flex items-center justify-center shrink-0 transition-[background-color,color] duration-200 ease-numera ${
+                        selected ? 'bg-accent text-accent-on' : 'bg-sunken text-fg-2'
+                      }`}
+                    >
+                      <Icon size={16} />
+                    </div>
+                    {selected && (
+                      <span
+                        className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-positive"
+                        aria-hidden="true"
+                      />
+                    )}
                   </div>
-                  <div>
-                    <p className="text-xs font-medium" style={{ color: selected ? 'white' : 'rgba(255,255,255,0.65)' }}>
+
+                  <div className="flex-1 min-w-0">
+                    <p
+                      className={`text-sm sm:text-xs font-medium ${
+                        selected ? 'text-fg' : 'text-fg-2'
+                      }`}
+                    >
                       {nome}
                     </p>
-                    <p className="text-[0.6rem] text-white/25 font-light mt-0.5">{descricao}</p>
+                    <p className="text-xs text-fg-3 font-light mt-0.5">{descricao}</p>
                   </div>
+
                   {selected && (
-                    <div
-                      className="w-1.5 h-1.5 rounded-full self-end ml-auto"
-                      style={{ background: '#00BFA5', boxShadow: '0 0 5px rgba(0,191,165,0.7)' }}
+                    <span
+                      className="sm:hidden w-2 h-2 rounded-full bg-positive shrink-0"
+                      aria-hidden="true"
                     />
                   )}
                 </button>
-              );
+              )
             })}
           </div>
         </motion.div>
 
         {/* Veículos próprios */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.45, delay: 0.16, ease: NUMERA_EASE }}
           className="mb-6"
         >
-          {/* Header da seção */}
-          <div className="flex items-center justify-between mb-3">
-            <p className="text-xs text-white/25 font-medium tracking-wide uppercase">
-              Veículo Próprio
-            </p>
+          <div className="flex items-center justify-between mb-3 gap-2">
+            <p className="label-ui text-fg-3">Veículo Próprio</p>
             {!fipeOpen && (
-              <div className="flex gap-1.5">
+              <div className="flex gap-2">
                 <button
+                  type="button"
                   onClick={() => setFipeOpen('carro')}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200"
-                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)', color: 'rgba(255,255,255,0.45)' }}
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-medium bg-raised border border-fg/12 text-fg-2 hover:text-fg hover:bg-sunken cursor-pointer transition-[background-color,border-color,color] duration-200 ease-numera"
                 >
-                  <Plus size={11} />
-                  <Car size={11} />
+                  <Plus size={12} />
+                  <Car size={13} />
                   Carro
                 </button>
                 <button
+                  type="button"
                   onClick={() => setFipeOpen('moto')}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200"
-                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)', color: 'rgba(255,255,255,0.45)' }}
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-medium bg-raised border border-fg/12 text-fg-2 hover:text-fg hover:bg-sunken cursor-pointer transition-[background-color,border-color,color] duration-200 ease-numera"
                 >
-                  <Plus size={11} />
-                  <Bike size={11} />
+                  <Plus size={12} />
+                  <Bike size={13} />
                   Moto
                 </button>
               </div>
             )}
           </div>
 
-          {/* Painel de busca FIPE */}
+          {/* FIPE Search */}
           <AnimatePresence>
             {fipeOpen && (
               <FipeSearch
@@ -216,108 +230,103 @@ export default function Step2Modais({ data, onNext, onBack }) {
             )}
           </AnimatePresence>
 
-          {/* Lista de veículos adicionados */}
+          {/* Added vehicles */}
           <AnimatePresence>
-            {veiculos.map(v => (
+            {veiculos.map((v) => (
               <motion.div
                 key={v.id}
                 initial={{ opacity: 0, y: -8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 24, scale: 0.96 }}
-                transition={{ duration: 0.2 }}
-                className="flex items-center gap-3 p-3 rounded-xl mb-2"
-                style={{ background: 'rgba(0,191,165,0.06)', border: '1px solid rgba(0,191,165,0.18)' }}
+                exit={{ opacity: 0, x: 20, scale: 0.97 }}
+                transition={{ duration: 0.24, ease: NUMERA_EASE }}
+                className="flex items-center gap-3 p-3 rounded-field glass-2 border-fg/15 mb-2"
               >
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                  style={{ background: 'rgba(0,191,165,0.15)' }}
-                >
-                  {v.subtipo === 'carro'
-                    ? <Car  size={14} style={{ color: '#00BFA5' }} />
-                    : <Bike size={14} style={{ color: '#00BFA5' }} />
-                  }
+                <div className="w-9 h-9 rounded-icon bg-sunken text-fg flex items-center justify-center shrink-0">
+                  {v.subtipo === 'carro' ? <Car size={16} /> : <Bike size={16} />}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <input
                     type="text"
                     value={v.nome}
-                    onChange={e => renameVeiculo(v.id, e.target.value)}
-                    className="w-full bg-transparent text-sm text-white outline-none"
+                    onChange={(e) => renameVeiculo(v.id, e.target.value)}
+                    className="w-full min-h-[44px] bg-transparent text-base font-medium text-fg outline-none"
                     placeholder="Nome do veículo"
+                    aria-label="Nome do veículo"
                   />
-                  {v.codigoFipe && (
-                    <p className="text-[0.6rem] text-white/25 font-light mt-0.5">
+                  {v.codigoFipe ? (
+                    <p className="text-xs text-fg-3 font-light num -mt-1.5 pb-1">
                       FIPE {v.codigoFipe} · {v.fipeValor} · {v.anoModelo}
                     </p>
-                  )}
-                  {!v.codigoFipe && (
-                    <p className="text-[0.6rem] text-white/20 font-light mt-0.5">
+                  ) : (
+                    <p className="text-xs text-fg-3 font-light -mt-1.5 pb-1">
                       Manual · ajuste os valores no próximo passo
                     </p>
                   )}
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => removeVeiculo(v.id)}
-                  className="w-6 h-6 flex items-center justify-center shrink-0"
-                  style={{ color: 'rgba(255,255,255,0.2)' }}
+                  aria-label={`Remover ${v.nome}`}
+                  className="w-11 h-11 rounded-icon flex items-center justify-center shrink-0 text-fg-3 hover:text-negative-fg hover:bg-sunken cursor-pointer transition-[background-color,color] duration-150 ease-numera"
                 >
-                  <X size={13} />
+                  <X size={15} />
                 </button>
               </motion.div>
             ))}
           </AnimatePresence>
 
-          {/* Estado vazio */}
+          {/* Empty state */}
           {veiculos.length === 0 && !fipeOpen && (
-            <div
-              className="p-4 rounded-xl text-center"
-              style={{ background: 'rgba(255,255,255,0.02)', border: '1px dashed rgba(255,255,255,0.07)' }}
-            >
-              <p className="text-xs text-white/18 font-light">
+            <div className="p-4 rounded-field border border-dashed border-fg/15 bg-raised/40 text-center">
+              <p className="text-xs text-fg-3 font-light">
                 Clique em + Carro ou + Moto para buscar na tabela FIPE
               </p>
             </div>
           )}
         </motion.div>
 
-        {/* Hint mínimo 2 */}
+        {/* Minimum hint */}
         <AnimatePresence>
           {!isValid && cenarios.length > 0 && !fipeOpen && (
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="text-xs text-white/18 text-center mb-5"
+              className="text-xs text-fg-3 text-center mb-5"
             >
               Selecione pelo menos 2 opções para comparar
             </motion.p>
           )}
         </AnimatePresence>
 
-        {/* Navegação */}
+        {/* Navigation */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.35 }}
+          transition={{ duration: 0.45, delay: 0.24, ease: NUMERA_EASE }}
           className="flex gap-3"
         >
-          <button onClick={onBack} className="glass-btn flex items-center gap-2 text-sm font-light">
+          <button
+            type="button"
+            onClick={onBack}
+            className="min-h-[48px] px-5 rounded-full border border-fg/12 bg-raised text-fg-2 hover:text-fg hover:bg-sunken inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,border-color,color,transform] duration-200 ease-numera active:scale-[0.98]"
+          >
             <ArrowLeft size={16} />
             Voltar
           </button>
           <button
+            type="button"
             onClick={() => isValid && !fipeOpen && onNext({ cenarios })}
             disabled={!isValid || !!fipeOpen}
-            className="glass-btn glass-btn-primary flex-1 flex items-center justify-center gap-2 text-sm font-medium"
+            className="min-h-[48px] px-6 rounded-full bg-accent text-accent-on hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed flex-1 inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,opacity,transform] duration-200 ease-numera active:scale-[0.98]"
           >
             Próximo
             <ArrowRight size={16} />
           </button>
         </motion.div>
-
       </div>
     </div>
-  );
+  )
 }
