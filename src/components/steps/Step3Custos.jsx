@@ -291,7 +291,7 @@ function CenarioCard({ cenario, onChange, index }) {
                         <span className="text-sm text-fg-2 font-normal">Financiar veículo?</span>
                         {cenario.financiar && (
                           <p className="text-xs text-fg-3 mt-0.5 font-light">
-                            Tabela Price — prestação fixa
+                            Tabela Price (prestação fixa)
                           </p>
                         )}
                       </div>
@@ -321,7 +321,7 @@ function CenarioCard({ cenario, onChange, index }) {
                           suffix="%/mês"
                           number={cenario.jurosMensal}
                           onChange={updNum('jurosMensal')}
-                          hint="média do mercado: 1,5% – 2,5%"
+                          hint="média do mercado: 1,5% a 2,5%"
                         />
                       </div>
                     )}
@@ -345,8 +345,8 @@ export default function Step3Custos({ data, onNext, onBack }) {
   }
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-start px-5 md:px-6 py-8 md:py-12">
-      <div className="w-full max-w-lg mx-auto">
+    <div className="flex-1 flex flex-col items-center justify-start md:justify-center px-5 md:px-6 py-8 md:py-12">
+      <div className="w-full max-w-3xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -364,7 +364,7 @@ export default function Step3Custos({ data, onNext, onBack }) {
         </motion.div>
 
         {/* Cards de cenários */}
-        <div className="mb-6">
+        <div className={`mb-6 grid gap-4 items-start ${cenarios.length > 1 ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'}`}>
           {cenarios.map((cenario, index) => (
             <CenarioCard
               key={cenario.id}

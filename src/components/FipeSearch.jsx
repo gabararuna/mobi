@@ -12,6 +12,38 @@ async function fipeGet(path) {
   return r.json()
 }
 
+function normalizeText(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
+function filterAndSortItems(items, query, labelField = 'nome') {
+  const cleanQuery = normalizeText(query).trim()
+  if (!cleanQuery) return items
+
+  const tokens = cleanQuery.split(/[\s,]+/).filter(Boolean)
+  if (tokens.length === 0) return items
+
+  return items
+    .map((item) => {
+      const label = normalizeText(item[labelField])
+      const positions = tokens.map((tok) => label.indexOf(tok))
+      if (positions.some((idx) => idx === -1)) return null
+
+      let tier = 2
+      if (label.startsWith(cleanQuery)) tier = 0
+      else if (label.includes(cleanQuery)) tier = 1
+
+      const posSum = positions.reduce((a, b) => a + b, 0)
+      return { item, tier, posSum, label }
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.tier - b.tier || a.posSum - b.posSum || a.label.localeCompare(b.label))
+    .map((entry) => entry.item)
+}
+
 function parseFipeValor(str) {
   return parseFloat(
     (str || '0').replace('R$', '').trim().replace(/\./g, '').replace(',', '.')
@@ -25,13 +57,13 @@ function ItemList({ items, onSelect, keyField = 'codigo', labelField = 'nome', m
     return <p className="text-xs text-fg-3 text-center py-5">Nenhum resultado</p>
   }
   return (
-    <div className="space-y-1 max-h-56 overflow-y-auto pr-1">
+    <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
       {visible.map((item) => (
         <button
           key={item[keyField]}
           type="button"
           onClick={() => onSelect(item)}
-          className="w-full min-h-[44px] text-left px-3.5 py-2 rounded-tag text-sm text-fg-2 bg-raised/60 hover:bg-sunken hover:text-fg cursor-pointer transition-[background-color,color] duration-150 ease-numera"
+          className="w-full min-h-[44px] text-left px-4 py-2.5 rounded-field text-sm text-fg-2 bg-raised/60 hover:bg-sunken hover:text-fg cursor-pointer transition-[background-color,color] duration-150 ease-numera"
         >
           {item[labelField]}
         </button>
@@ -84,6 +116,7 @@ export default function FipeSearch({ subtipo, onConfirm, onManual, onCancel }) {
   const [model, setModel] = useState(null)
 
   const [anos, setAnos] = useState([])
+  const [anoQ, setAnoQ] = useState('')
   const [fipe, setFipe] = useState(null)
 
   const inputRef = useRef(null)
@@ -107,12 +140,9 @@ export default function FipeSearch({ subtipo, onConfirm, onManual, onCancel }) {
     inputRef.current?.focus()
   }, [phase])
 
-  const filteredBrands = brands.filter((b) =>
-    b.nome.toLowerCase().includes(brandQ.toLowerCase())
-  )
-  const filteredModels = models.filter((m) =>
-    m.nome.toLowerCase().includes(modelQ.toLowerCase())
-  )
+  const filteredBrands = filterAndSortItems(brands, brandQ)
+  const filteredModels = filterAndSortItems(models, modelQ)
+  const filteredAnos = filterAndSortItems(anos, anoQ)
 
   async function selectBrand(b) {
     setBrand(b)
@@ -175,6 +205,7 @@ export default function FipeSearch({ subtipo, onConfirm, onManual, onCancel }) {
     if (phase === 'year') {
       setPhase('model')
       setAnos([])
+      setAnoQ('')
     }
     if (phase === 'confirm') {
       setPhase('year')
@@ -253,7 +284,7 @@ export default function FipeSearch({ subtipo, onConfirm, onManual, onCancel }) {
         )}
         <div className="flex-1 min-w-0">
           <p className="label-ui text-fg-3">
-            FIPE — {subtipo === 'carro' ? 'Automóveis' : 'Motocicletas'}
+            FIPE · {subtipo === 'carro' ? 'Automóveis' : 'Motocicletas'}
           </p>
           <p className="text-sm font-medium text-fg truncate mt-0.5">{phaseTitle[phase]}</p>
         </div>
@@ -309,7 +340,19 @@ export default function FipeSearch({ subtipo, onConfirm, onManual, onCancel }) {
       )}
 
       {/* Fase: Ano */}
-      {!loading && phase === 'year' && <ItemList items={anos} onSelect={selectAno} />}
+      {!loading && phase === 'year' && (
+        <>
+          {anos.length > 8 && (
+            <SearchInput
+              inputRef={inputRef}
+              value={anoQ}
+              onChange={setAnoQ}
+              placeholder="Filtrar ano ou combustível..."
+            />
+          )}
+          <ItemList items={filteredAnos} onSelect={selectAno} />
+        </>
+      )}
 
       {/* Fase: Confirmar */}
       {!loading &&
@@ -368,7 +411,7 @@ export default function FipeSearch({ subtipo, onConfirm, onManual, onCancel }) {
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-fg-3">Consumo estimado (INMETRO)</span>
                     <span className="text-xs font-medium text-fg-2 num">
-                      {consumoEst >= 999 ? '— elétrico' : `${consumoEst} km/l`}
+                      {consumoEst >= 999 ? 'Elétrico' : `${consumoEst} km/l`}
                     </span>
                   </div>
                 </div>

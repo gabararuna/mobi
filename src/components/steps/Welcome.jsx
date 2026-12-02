@@ -43,8 +43,7 @@ export default function Welcome({ onStart }) {
           transition={{ duration: 0.52, delay: 0.2, ease: NUMERA_EASE }}
           className="text-base md:text-lg font-light text-fg-2 leading-relaxed max-w-md mx-auto mb-10"
         >
-          Descubra qual modal de transporte cabe melhor no seu bolso comparando ônibus, aplicativos
-          e veículo próprio com precisão financeira.
+          Compare quanto custa rodar de ônibus, aplicativo, carro ou moto no seu trajeto mensal.
         </motion.p>
 
         <motion.div

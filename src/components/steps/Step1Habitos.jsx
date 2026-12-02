@@ -65,7 +65,7 @@ export default function Step1Habitos({ data, onNext, onBack }) {
 
   return (
     <div className="flex-1 flex flex-col items-center justify-start md:justify-center px-5 md:px-6 py-8 md:py-12">
-      <div className="w-full max-w-lg mx-auto">
+      <div className="w-full max-w-xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -78,7 +78,7 @@ export default function Step1Habitos({ data, onNext, onBack }) {
             Seu <span className="font-semibold">deslocamento</span>
           </h2>
           <p className="text-sm font-light text-fg-2 leading-relaxed">
-            Quantos km você percorre por mês? Pode usar multiplicação — ex:{' '}
+            Quantos km você percorre por mês? Pode usar multiplicação, ex:{' '}
             <span className="num font-medium text-fg">30 × 22</span> para 30 km/dia × 22 dias.
           </p>
         </motion.div>

@@ -14,20 +14,23 @@ const STEP_LABELS = ['Hábitos', 'Modais', 'Parâmetros', 'Resultado']
 const pageVariants = {
   enter: (direction) => ({
     opacity: 0,
-    x: direction > 0 ? 32 : -32,
+    x: direction > 0 ? 28 : -28,
+    scale: 0.992,
   }),
   center: {
     opacity: 1,
     x: 0,
+    scale: 1,
   },
   exit: (direction) => ({
     opacity: 0,
-    x: direction < 0 ? 32 : -32,
+    x: direction < 0 ? 28 : -28,
+    scale: 0.992,
   }),
 }
 
 const pageTransition = {
-  duration: 0.34,
+  duration: 0.36,
   ease: NUMERA_EASE,
 }
 

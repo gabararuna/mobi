@@ -17,7 +17,7 @@ export default function TopBar({ step, totalSteps, stepLabel, onHome }) {
             type="button"
             onClick={onHome}
             disabled={isWelcome}
-            aria-label="Mobi — Início"
+            aria-label="Mobi, início"
             className={`group inline-flex items-center gap-2.5 min-h-[44px] rounded-full text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-fg/40 shrink-0 ${
               isWelcome ? 'cursor-default' : 'cursor-pointer'
             }`}

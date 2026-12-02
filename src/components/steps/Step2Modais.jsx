@@ -104,7 +104,7 @@ export default function Step2Modais({ data, onNext, onBack }) {
 
   return (
     <div className="flex-1 flex flex-col items-center justify-start md:justify-center px-5 md:px-6 py-8 md:py-12">
-      <div className="w-full max-w-lg mx-auto">
+      <div className="w-full max-w-2xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -117,8 +117,7 @@ export default function Step2Modais({ data, onNext, onBack }) {
             Selecione os <span className="font-semibold">cenários</span>
           </h2>
           <p className="text-sm font-light text-fg-2 leading-relaxed">
-            Escolha pelo menos 2 opções. Veículos próprios são buscados na tabela FIPE para valores,
-            IPVA e depreciação precisos.
+            Escolha pelo menos 2 opções. Para carro ou moto, os valores de referência vêm da tabela FIPE.
           </p>
         </motion.div>
 

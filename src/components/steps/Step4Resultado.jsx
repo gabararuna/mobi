@@ -31,7 +31,7 @@ function BarChart({ resultados }) {
         return (
           <div key={item.cenario.id} className="flex items-center gap-3">
             <span
-              className={`text-xs w-24 shrink-0 text-right truncate ${
+              className={`text-xs w-28 sm:w-36 shrink-0 text-right truncate ${
                 isWinner ? 'text-fg font-medium' : 'text-fg-3 font-normal'
               }`}
             >
@@ -91,7 +91,7 @@ function ResultCard({ item, rank, delay }) {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay, ease: NUMERA_EASE }}
-      className={`rounded-card p-4 mb-3 ${
+      className={`rounded-card p-5 h-full flex flex-col justify-between ${
         isWinner ? 'glass-2 border-positive/30' : 'glass-1'
       }`}
     >
@@ -229,96 +229,127 @@ export default function Step4Resultado({ data, onBack, onReset }) {
   const winner = resultados[0]
 
   return (
-    <div className="flex-1 px-5 md:px-6 py-8 md:py-12">
-      <div className="w-full max-w-lg mx-auto">
+    <div className="flex-1 px-4 sm:px-6 py-8 md:py-12">
+      <div className="w-full max-w-5xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: NUMERA_EASE }}
-          className="mb-7"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7"
         >
-          <p className="label-ui text-fg-3 mb-2">Resultado</p>
-          <h2 className="text-2xl sm:text-3xl font-light text-fg mb-1.5 leading-tight tracking-[-0.02em]">
-            Comparativo <span className="font-semibold">Mensal</span>
-          </h2>
-          <p className="text-xs text-fg-3 font-normal num">
-            Base: {formatNumber(kmMensal, 0)} km/mês
-          </p>
+          <div>
+            <p className="label-ui text-fg-3 mb-2">Resultado</p>
+            <h2 className="text-2xl sm:text-3xl font-light text-fg mb-1.5 leading-tight tracking-[-0.02em]">
+              Comparativo <span className="font-semibold">Mensal</span>
+            </h2>
+            <p className="text-xs text-fg-3 font-normal num">
+              Base: {formatNumber(kmMensal, 0)} km/mês
+            </p>
+          </div>
+
+          <div className="flex gap-2.5 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={onBack}
+              className="min-h-[44px] px-4 rounded-full border border-fg/12 bg-raised text-fg-2 hover:text-fg hover:bg-sunken inline-flex items-center justify-center gap-2 text-xs font-medium cursor-pointer transition-[background-color,border-color,color,transform] duration-200 ease-numera active:scale-[0.98]"
+            >
+              <ArrowLeft size={14} />
+              Voltar
+            </button>
+            <button
+              type="button"
+              onClick={onReset}
+              className="min-h-[44px] px-4 rounded-full bg-accent text-accent-on hover:bg-accent-hover inline-flex items-center justify-center gap-2 text-xs font-medium cursor-pointer transition-[background-color,transform] duration-200 ease-numera active:scale-[0.98]"
+            >
+              <RotateCcw size={14} />
+              Nova simulação
+            </button>
+          </div>
         </motion.div>
 
-        {/* Destaque KPI: melhor escolha */}
-        {winner && (
+        {/* Top desktop dashboard grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            {/* Destaque KPI: melhor escolha */}
+            {winner && (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.08, ease: NUMERA_EASE }}
+                className="glass-2 rounded-card border-positive/30 p-5"
+              >
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-icon bg-positive/15 text-positive-fg border border-positive/25 flex items-center justify-center shrink-0">
+                    <Award size={18} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="label-ui text-positive-fg">Melhor Escolha</span>
+                    <p className="text-xl font-semibold text-fg mt-0.5 truncate">
+                      {winner.cenario.nome}
+                    </p>
+                    <p className="text-3xl font-light text-positive-fg mt-1 num tracking-[-0.02em]">
+                      {formatBRL(winner.resultado.total)}
+                      <span className="text-sm text-fg-3 font-normal ml-1">/mês</span>
+                    </p>
+                  </div>
+                </div>
+
+                {resultados.length > 1 && (
+                  <div className="mt-4 pt-3 border-t border-fg/10 flex items-center gap-2">
+                    <TrendingDown size={14} className="text-positive-fg shrink-0" />
+                    <p className="text-xs text-fg-2 font-light">
+                      <span className="text-positive-fg font-medium num">
+                        {formatBRL(resultados[1].resultado.total - winner.resultado.total)}
+                      </span>{' '}
+                      mais barato que {resultados[1].cenario.nome} (
+                      <span className="text-positive-fg font-medium num">
+                        {formatBRL((resultados[1].resultado.total - winner.resultado.total) * 12)}/ano
+                      </span>
+                      )
+                    </p>
+                  </div>
+                )}
+              </motion.div>
+            )}
+
+            {/* Break-even */}
+            <BreakevenCard resultados={resultados} />
+          </div>
+
+          {/* Gráfico de barras */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: NUMERA_EASE }}
-            className="glass-2 rounded-card border-positive/30 p-5 mb-4"
+            transition={{ duration: 0.45, delay: 0.14, ease: NUMERA_EASE }}
+            className="lg:col-span-7 glass-2 rounded-card p-5"
           >
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-icon bg-positive/15 text-positive-fg border border-positive/25 flex items-center justify-center shrink-0">
-                <Award size={18} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <span className="label-ui text-positive-fg">Melhor Escolha</span>
-                <p className="text-xl font-semibold text-fg mt-0.5 truncate">
-                  {winner.cenario.nome}
-                </p>
-                <p className="text-3xl font-light text-positive-fg mt-1 num tracking-[-0.02em]">
-                  {formatBRL(winner.resultado.total)}
-                  <span className="text-sm text-fg-3 font-normal ml-1">/mês</span>
-                </p>
-              </div>
-            </div>
-
-            {resultados.length > 1 && (
-              <div className="mt-4 pt-3 border-t border-fg/10 flex items-center gap-2">
-                <TrendingDown size={14} className="text-positive-fg shrink-0" />
-                <p className="text-xs text-fg-2 font-light">
-                  <span className="text-positive-fg font-medium num">
-                    {formatBRL(resultados[1].resultado.total - winner.resultado.total)}
-                  </span>{' '}
-                  mais barato que {resultados[1].cenario.nome} (
-                  <span className="text-positive-fg font-medium num">
-                    {formatBRL((resultados[1].resultado.total - winner.resultado.total) * 12)}/ano
-                  </span>
-                  )
-                </p>
-              </div>
-            )}
+            <p className="label-ui text-fg-3 mb-4">Custo mensal comparado</p>
+            <BarChart resultados={resultados} />
           </motion.div>
-        )}
-
-        {/* Gráfico de barras */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.14, ease: NUMERA_EASE }}
-          className="glass-2 rounded-card p-5 mb-4"
-        >
-          <p className="label-ui text-fg-3 mb-4">Custo mensal comparado</p>
-          <BarChart resultados={resultados} />
-        </motion.div>
-
-        {/* Break-even */}
-        <BreakevenCard resultados={resultados} />
+        </div>
 
         {/* Cards detalhados por cenário */}
-        {resultados.map((item, i) => (
-          <ResultCard
-            key={item.cenario.id}
-            item={item}
-            rank={i + 1}
-            delay={0.26 + i * 0.06}
-          />
-        ))}
+        <div className="mb-6">
+          <p className="label-ui text-fg-3 mb-3">Detalhamento por opção</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {resultados.map((item, i) => (
+              <ResultCard
+                key={item.cenario.id}
+                item={item}
+                rank={i + 1}
+                delay={0.2 + i * 0.06}
+              />
+            ))}
+          </div>
+        </div>
 
-        {/* Ações */}
+        {/* Ações mobile */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.4, ease: NUMERA_EASE }}
-          className="flex gap-3 mt-6"
+          transition={{ duration: 0.45, delay: 0.36, ease: NUMERA_EASE }}
+          className="flex sm:hidden gap-3 mt-6"
         >
           <button
             type="button"
