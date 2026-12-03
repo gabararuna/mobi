@@ -96,9 +96,9 @@ function SearchInput({ inputRef, value, onChange, placeholder }) {
 // ─── Componente principal ─────────────────────────────────────────────────────
 /**
  * @param {{ subtipo: 'carro'|'moto', onConfirm: Function, onManual: Function, onCancel: Function }} props
- * onConfirm(vehicleData) — chamado com os dados FIPE + defaults São Luís
- * onManual()             — usuário escolhe adicionar sem FIPE
- * onCancel()             — fecha o painel
+ * onConfirm(vehicleData): chamado com os dados FIPE + defaults São Luís
+ * onManual(): usuário escolhe adicionar sem FIPE
+ * onCancel(): fecha o painel
  */
 export default function FipeSearch({ subtipo, onConfirm, onManual, onCancel }) {
   const tipo = subtipo === 'carro' ? 'carros' : 'motos'

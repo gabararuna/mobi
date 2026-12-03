@@ -111,8 +111,7 @@ function ResultCard({ item, rank, delay }) {
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             <span className="text-sm font-medium text-fg truncate">{cenario.nome}</span>
             {isWinner && (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-positive/15 text-positive-fg border border-positive/25 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-positive" aria-hidden="true" />
+              <span className="inline-flex items-center text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-positive/15 text-positive-fg border border-positive/25 shrink-0">
                 Melhor escolha
               </span>
             )}
@@ -240,7 +239,7 @@ export default function Step4Resultado({ data, onBack, onReset }) {
         >
           <div>
             <p className="label-ui text-fg-3 mb-2">Resultado</p>
-            <h2 className="text-2xl sm:text-3xl font-light text-fg mb-1.5 leading-tight tracking-[-0.02em]">
+            <h2 className="text-2xl sm:text-3xl font-light text-fg mb-1.5 leading-tight tracking-[-0.02em] max-w-[26ch] text-balance">
               Comparativo <span className="font-semibold">Mensal</span>
             </h2>
             <p className="text-xs text-fg-3 font-normal num">
@@ -263,7 +262,7 @@ export default function Step4Resultado({ data, onBack, onReset }) {
               className="min-h-[44px] px-4 rounded-full bg-accent text-accent-on hover:bg-accent-hover inline-flex items-center justify-center gap-2 text-xs font-medium cursor-pointer transition-[background-color,transform] duration-200 ease-numera active:scale-[0.98]"
             >
               <RotateCcw size={14} />
-              Nova simulação
+              Simular outro trajeto
             </button>
           </div>
         </motion.div>
@@ -365,7 +364,7 @@ export default function Step4Resultado({ data, onBack, onReset }) {
             className="min-h-[48px] px-6 rounded-full bg-accent text-accent-on hover:bg-accent-hover flex-1 inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,transform] duration-200 ease-numera active:scale-[0.98]"
           >
             <RotateCcw size={15} />
-            Nova simulação
+            Simular outro trajeto
           </button>
         </motion.div>
       </div>

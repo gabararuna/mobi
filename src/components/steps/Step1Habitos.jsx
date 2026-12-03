@@ -13,7 +13,7 @@ const QUICK_KM = [
 ]
 
 // Avalia expressão com multiplicação (ex: "30*22", "30x22", "650")
-// Sem eval — apenas split por * e multiplica
+// Sem eval: apenas split por * e multiplica
 function parseExpr(raw) {
   const s = raw
     .trim()
@@ -74,10 +74,10 @@ export default function Step1Habitos({ data, onNext, onBack }) {
           className="mb-8"
         >
           <p className="label-ui text-fg-3 mb-2">Passo 1 de 4</p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em] max-w-[26ch] text-balance">
             Seu <span className="font-semibold">deslocamento</span>
           </h2>
-          <p className="text-sm font-light text-fg-2 leading-relaxed">
+          <p className="text-sm font-light text-fg-2 leading-relaxed max-w-[52ch] text-pretty">
             Quantos km você percorre por mês? Pode usar multiplicação, ex:{' '}
             <span className="num font-medium text-fg">30 × 22</span> para 30 km/dia × 22 dias.
           </p>
@@ -181,7 +181,7 @@ export default function Step1Habitos({ data, onNext, onBack }) {
             disabled={!isValid}
             className="min-h-[48px] px-6 rounded-full bg-accent text-accent-on hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed flex-1 inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,opacity,transform] duration-200 ease-numera active:scale-[0.98]"
           >
-            Próximo
+            Escolher meios de transporte
             <ArrowRight size={16} />
           </button>
         </motion.div>

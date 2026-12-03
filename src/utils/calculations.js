@@ -48,7 +48,7 @@ export function calcularCustoJuros(valorFinanciado, parcela, prazo) {
 
 /**
  * Estima o consumo médio em km/l com base no nome do modelo FIPE.
- * Heurística por cilindrada / palavras-chave — usuário pode ajustar no Step3.
+ * Heurística por cilindrada / palavras-chave (usuário pode ajustar no Step3).
  */
 export function estimarConsumoFipe(modeloNome, subtipo) {
   const n = (modeloNome || '').toUpperCase();
@@ -65,7 +65,7 @@ export function estimarConsumoFipe(modeloNome, subtipo) {
 
   // ── Carros ──
   if (/HYBRID|H[IÍ]BRIDO|PLUG.?IN|PHEV/.test(n)) return 22;
-  if (/EV\b|ELÉTRI|ELECTRI/.test(n)) return 999; // elétrico — combustível = 0
+  if (/EV\b|ELÉTRI|ELECTRI/.test(n)) return 999; // elétrico: combustível = 0
 
   // Turbo reduz eficiência versus aspirado da mesma cilindrada
   const turbo = /TURBO|TSI|TDI|TFSI|TGDI|GTI|GTS|GTD/.test(n);
@@ -179,7 +179,7 @@ export function calcularCustoCenario(cenario, kmMensal) {
       }
 
       const fixo  = parcela + ipvaMensal + licenciamentoMensal + seguroMensal + manutencaoMensal;
-      // Inclui depreciação — é um custo real que reduz o patrimônio mensalmente
+      // Inclui depreciação: custo real que reduz o patrimônio mensalmente
       const total = fixo + custoCombustivel + depreciacaoMensal;
 
       return {
@@ -210,7 +210,7 @@ export function calcularCustoCenario(cenario, kmMensal) {
 /** Formata valor em BRL */
 export function formatBRL(value, decimals = 0) {
   const v = Number(value);
-  if (isNaN(v)) return 'R$ —';
+  if (isNaN(v)) return 'R$ -';
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
@@ -222,7 +222,7 @@ export function formatBRL(value, decimals = 0) {
 /** Formata número com separador de milhar */
 export function formatNumber(value, decimals = 0) {
   const v = Number(value);
-  if (isNaN(v)) return '—';
+  if (isNaN(v)) return '-';
   return new Intl.NumberFormat('pt-BR', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,

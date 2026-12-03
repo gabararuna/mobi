@@ -113,11 +113,11 @@ export default function Step2Modais({ data, onNext, onBack }) {
           className="mb-8"
         >
           <p className="label-ui text-fg-3 mb-2">Passo 2 de 4</p>
-          <h2 className="text-2xl sm:text-3xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em]">
+          <h2 className="text-2xl sm:text-3xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em] max-w-[26ch] text-balance">
             Selecione os <span className="font-semibold">cenários</span>
           </h2>
-          <p className="text-sm font-light text-fg-2 leading-relaxed">
-            Escolha pelo menos 2 opções. Para carro ou moto, os valores de referência vêm da tabela FIPE.
+          <p className="text-sm font-light text-fg-2 leading-relaxed max-w-[52ch] text-pretty">
+            Escolha pelo menos 2 opções para compararmos. Para carro ou moto, os valores de referência vêm da tabela FIPE.
           </p>
         </motion.div>
 
@@ -321,7 +321,7 @@ export default function Step2Modais({ data, onNext, onBack }) {
             disabled={!isValid || !!fipeOpen}
             className="min-h-[48px] px-6 rounded-full bg-accent text-accent-on hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed flex-1 inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,opacity,transform] duration-200 ease-numera active:scale-[0.98]"
           >
-            Próximo
+            Ajustar custos reais
             <ArrowRight size={16} />
           </button>
         </motion.div>

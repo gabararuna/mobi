@@ -24,7 +24,7 @@ export default function Welcome({ onStart }) {
           transition={{ duration: 0.45, delay: 0.08, ease: NUMERA_EASE }}
           className="label-ui text-fg-3 mb-3"
         >
-          Comparador de Mobilidade
+          Carro, Moto, App ou Ônibus
         </motion.p>
 
         <motion.h1
@@ -41,9 +41,9 @@ export default function Welcome({ onStart }) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.52, delay: 0.2, ease: NUMERA_EASE }}
-          className="text-base md:text-lg font-light text-fg-2 leading-relaxed max-w-md mx-auto mb-10"
+          className="text-base md:text-lg font-light text-fg-2 leading-relaxed max-w-[44ch] text-pretty mx-auto mb-10"
         >
-          Compare quanto custa rodar de ônibus, aplicativo, carro ou moto no seu trajeto mensal.
+          Descubra quanto você gasta de verdade por mês e por km entre manter veículo próprio, financiar ou rodar só de aplicativo.
         </motion.p>
 
         <motion.div
@@ -56,7 +56,7 @@ export default function Welcome({ onStart }) {
             onClick={onStart}
             className="min-h-[48px] px-8 rounded-full bg-accent text-accent-on hover:bg-accent-hover inline-flex items-center justify-center gap-2.5 text-sm font-medium cursor-pointer transition-[background-color,transform] duration-200 ease-numera active:scale-[0.98]"
           >
-            <span>Começar</span>
+            <span>Comparar meu trajeto agora</span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
         </motion.div>

@@ -355,11 +355,11 @@ export default function Step3Custos({ data, onNext, onBack }) {
           className="mb-6"
         >
           <p className="label-ui text-fg-3 mb-2">Passo 3 de 4</p>
-          <h2 className="text-2xl sm:text-3xl font-light text-fg mb-2 leading-tight tracking-[-0.02em]">
+          <h2 className="text-2xl sm:text-3xl font-light text-fg mb-2 leading-tight tracking-[-0.02em] max-w-[26ch] text-balance">
             <span className="font-semibold">Parâmetros</span> de cálculo
           </h2>
-          <p className="text-sm font-light text-fg-2 leading-relaxed">
-            Ajuste os valores de cada tipo de transporte para a sua realidade.
+          <p className="text-sm font-light text-fg-2 leading-relaxed max-w-[52ch] text-pretty">
+            Ajuste os valores de cada tipo de transporte para refletir o seu gasto real por mês.
           </p>
         </motion.div>
 
@@ -395,7 +395,7 @@ export default function Step3Custos({ data, onNext, onBack }) {
             onClick={() => onNext({ cenarios })}
             className="min-h-[48px] px-6 rounded-full bg-accent text-accent-on hover:bg-accent-hover flex-1 inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,transform] duration-200 ease-numera active:scale-[0.98]"
           >
-            Ver resultado
+            Comparar custo mensal
             <ArrowRight size={16} />
           </button>
         </motion.div>
