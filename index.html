@@ -49,6 +49,84 @@
 </head>
 <body>
   <div id="root"></div>
+  <article class="guia">
+    <h2>Como o Mobi calcula o custo do seu transporte</h2>
+    <p>Quem tem carro costuma lembrar do combustível e esquecer o resto. IPVA, seguro, manutenção e a perda de valor do veículo também custam, mesmo com ele parado na garagem. O Mobi soma tudo, divide por mês e por quilômetro e compara com aplicativo, moto e ônibus.</p>
+
+    <h2>O que entra na conta do veículo próprio</h2>
+    <ul>
+      <li><strong>Combustível:</strong> quilômetros do mês, divididos pelo consumo e multiplicados pelo preço do litro.</li>
+      <li><strong>IPVA, licenciamento e seguro:</strong> os valores do ano divididos por 12.</li>
+      <li><strong>Manutenção:</strong> uma média mensal para revisões, pneus e reparos.</li>
+      <li><strong>Depreciação:</strong> quanto o veículo perde de valor. A taxa sugerida depende da idade.</li>
+      <li><strong>Financiamento:</strong> se houver, a parcela fixa pela tabela PRICE.</li>
+    </ul>
+    <p>No aplicativo, a conta é o preço médio por quilômetro vezes a distância do mês. No ônibus, é a tarifa vezes o número de viagens.</p>
+
+    <h2>Depreciação por idade</h2>
+    <p>O preço do veículo pode vir da tabela FIPE. A perda anual sugerida é uma estimativa:</p>
+    <div class="guia-tabela"><table>
+      <thead><tr><th scope="col">Idade do veículo</th><th scope="col">Perda de valor ao ano</th></tr></thead>
+      <tbody>
+        <tr><td>Do ano atual</td><td>20%</td></tr>
+        <tr><td>1 ano</td><td>15%</td></tr>
+        <tr><td>2 a 3 anos</td><td>12%</td></tr>
+        <tr><td>4 a 6 anos</td><td>10%</td></tr>
+        <tr><td>7 anos ou mais</td><td>7%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Exemplo: 650 km por mês</h2>
+    <p>Um carro de R$ 60 mil com 5 anos de uso, que faz 12 km por litro, com combustível a R$ 5,89. IPVA de 2,5%, seguro de R$ 2.200 por ano, licenciamento de R$ 120 e manutenção de R$ 300 por mês. No aplicativo, R$ 2,20 por km de carro e R$ 1,30 de moto. No ônibus, 44 viagens a R$ 4,00.</p>
+    <div class="guia-tabela"><table>
+      <thead><tr><th scope="col">Opção</th><th scope="col">Por mês</th><th scope="col">Por km</th></tr></thead>
+      <tbody>
+        <tr><td>Carro quitado</td><td>R$ 1.437</td><td>R$ 2,21</td></tr>
+        <tr><td>Carro financiado</td><td>R$ 2.815</td><td>R$ 4,33</td></tr>
+        <tr><td>Aplicativo, carro</td><td>R$ 1.430</td><td>R$ 2,20</td></tr>
+        <tr><td>Aplicativo, moto</td><td>R$ 845</td><td>R$ 1,30</td></tr>
+        <tr><td>Ônibus</td><td>R$ 176</td><td>R$ 0,27</td></tr>
+      </tbody>
+    </table></div>
+    <p>O financiamento do exemplo tem R$ 12 mil de entrada e 60 parcelas, com juros de 1,99% ao mês.</p>
+    <p>Do custo do carro quitado, só R$ 319 são combustível. Os outros R$ 1.118 existem mesmo se você não dirigir. Neste exemplo, o carro e o aplicativo empatam perto de 654 km por mês. Abaixo disso, o aplicativo sai mais barato. Acima, o carro quitado.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>A depreciação é um gasto de verdade?</h3>
+    <p>Sim, mas ela só aparece na hora da venda. Se você comprou por R$ 60 mil e vendeu por R$ 48 mil, os R$ 12 mil de diferença foram parte do custo de usar o carro.</p>
+    <h3>Como descubro o preço por km do aplicativo?</h3>
+    <p>Abra o histórico do aplicativo e some o valor e a distância das últimas dez corridas. Divida o total em reais pelo total em quilômetros. Corridas curtas e horários de pico costumam custar mais por km.</p>
+    <h3>O consumo sugerido é exato?</h3>
+    <p>Não. Ele é estimado pelo nome e pelo motor do modelo. O melhor é medir: encha o tanque, rode, encha de novo e divida os quilômetros pelos litros.</p>
+    <h3>Posso misturar opções?</h3>
+    <p>A calculadora compara cada opção com a mesma distância. Se você usa ônibus na semana e aplicativo no fim de semana, faça uma simulação para cada trecho e some.</p>
+
+    <h2>Limites da simulação</h2>
+    <ul>
+      <li>Não inclui estacionamento, pedágio, multas e lavagem. Some esses valores à manutenção.</li>
+      <li>No financiamento, a parcela inteira entra como custo do mês, junto com a depreciação. Depois de quitar, o custo mensal cai.</li>
+      <li>Alíquota de IPVA, tarifas e preços mudam por estado e cidade. Troque os valores sugeridos pelos seus.</li>
+      <li>O tempo de viagem e o conforto não entram na conta.</li>
+    </ul>
+
+    <h2>Outras calculadoras gratuitas</h2>
+    <ul>
+      <li><a href="https://remunera.gruponumera.com/">Remunera</a>: salário líquido</li>
+      <li><a href="https://habita.gruponumera.com/">Habita</a>: comprar ou alugar</li>
+      <li><a href="https://mega.gruponumera.com/">Mega</a>: quanto dura o dinheiro</li>
+      <li><a href="https://esticaferias.gruponumera.com/">Estica Férias</a>: melhores datas para tirar férias</li>
+    </ul>
+  </article>
+  <footer class="guia-rodape">
+    <div>
+      <span>Mobi, por Numera</span>
+      <nav aria-label="Rodapé">
+        <a href="https://gruponumera.com/">gruponumera.com</a>
+        <a href="https://gruponumera.com/privacidade">Privacidade</a>
+        <a href="https://gruponumera.com/contato">Contato</a>
+      </nav>
+    </div>
+  </footer>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
